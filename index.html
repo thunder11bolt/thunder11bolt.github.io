@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مِهنة | منصة السير الذاتية الذكية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-deep-blue: #0A2463;
+            --accent-gold: #D4AF37;
+            --light-gold: #F0E6D2;
+            --light-bg: #FAFAFA;
+            --pure-white: #FFFFFF;
+            --dark-text: #2D3748;
+            --gray-text: #718096;
+            --success-green: #38A169;
+            --gradient-primary: linear-gradient(135deg, #0A2463 0%, #1E40AF 100%);
+            --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #FDE9A2 100%);
+            --gradient-hero: linear-gradient(112deg, #0A2463 0%, #2D4BA0 100%);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* تحسين الهيدر */
+        header {
+            background-color: var(--pure-white);
+            box-shadow: var(--shadow-sm);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.7rem 5%;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-deep-blue);
+        }
+
+        .logo-accent {
+            color: var(--accent-gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            right: 0;
+            background: var(--gradient-gold);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .cta-button {
+            background: var(--gradient-gold);
+            color: var(--primary-deep-blue);
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .language-switcher {
+            color: var(--primary-deep-blue);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* تحسين القسم الرئيسي */
+        .hero {
+            background: var(--gradient-hero);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--pure-white);
+            padding: 6rem 5% 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4af37' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .secondary-button {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .secondary-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 180px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* قسم AI Assistant */
+        .ai-assistant {
+            padding: 6rem 5%;
+            background: var(--pure-white);
+        }
+
+        .assistant-container {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .assistant-content {
+            flex: 1;
+        }
+
+        .assistant-demo {
+            flex: 1;
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .chat-container {
+            height: 350px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            padding: 0.8rem 1rem;
+            margin-bottom: 1rem;
+            border-radius: 18px;
+            max-width: 80%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ai-message {
+            background: var(--gradient-primary);
+            color: white;
+            align-self: flex-start;
+            border-bottom-right-radius: 5px;
+        }
+
+        .user-message {
+            background: var(--light-bg);
+            align-self: flex-end;
+            margin-left: auto;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .chat-input input:focus {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        .chat-input button {
+            background: var(--gradient-gold);
+            color: var(--primary-deep-blue);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chat-input button:hover {
+            transform: rotate(15deg);
+        }
+
+        /* قسم القوالب المحسن */
+        .templates-section {
+            padding: 6rem 5%;
+            text-align: center;
+            background: var(--light-bg);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--primary-deep-blue);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: var(--gradient-gold);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--gray-text);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .template-card {
+            background: var(--pure-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .template-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .template-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--success-green);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .template-img {
+            height: 220px;
+            background: linear-gradient(45deg, #0A2463, #1E40AF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 36, 99, 0.1);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .template-card:hover .template-img::before {
+            opacity: 1;
+        }
+
+        .template-info {
+            padding: 1.8rem;
+        }
+
+        .template-info h3 {
+            color: var(--primary-deep-blue);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .template-info p {
+            color: var(--gray-text);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .template-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+
+        .template-features li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .template-features li i {
+            color: var(--success-green);
+        }
+
+        /* قسم مطابقة الوظائف الجديد */
+        .job-matching {
+            background: var(--gradient-primary);
+            padding: 6rem 5%;
+            color: white;
+            text-align: center;
+        }
+
+        .matching-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .matching-step {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .matching-step:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--accent-gold);
+            color: var(--primary-deep-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .linkedin-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #0077B5;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: var(--transition);
+        }
+
+        .linkedin-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 119, 181, 0.3);
+        }
+
+        /* قسم testimonial */
+        .testimonials {
+            padding: 6rem 5%;
+            text-align: center;
+            background: var(--pure-white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            text-align: right;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 5rem;
+            color: var(--light-gold);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary-deep-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .testimonial-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-deep-blue);
+            font-weight: bold;
+        }
+
+        .motivation-message {
+            background: var(--light-gold);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin: 2rem 0;
+            text-align: center;
+            border-right: 4px solid var(--accent-gold);
+        }
+
+        .motivation-message p {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--primary-deep-blue);
+            margin: 0;
+        }
+
+        /* محرر السيرة الذاتية */
+        .editor-page {
+            display: none;
+            padding: 2rem 5%;
+        }
+
+        .editor-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .editor-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .editor-sidebar {
+            flex: 1;
+            min-width: 300px;
+            background: var(--pure-white);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            height: fit-content;
+        }
+
+        .cv-preview {
+            flex: 2;
+            min-width: 350px;
+            background: var(--pure-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-deep-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0a1f4d;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--accent-gold);
+            color: var(--primary-deep-blue);
+        }
+
+        .btn-secondary:hover {
+            background: #e6b91e;
+            transform: translateY(-2px);
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* تنسيقات معاينة السيرة الذاتية */
+        .cv-container {
+            display: flex;
+            height: 100%;
+        }
+
+        .sidebar {
+            width: 30%;
+            background: var(--primary-deep-blue);
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .main-content {
+            width: 70%;
+            padding: 30px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-gold);
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        .cv-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-deep-blue);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .sidebar .cv-section-title {
+            color: white;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .contact-item i {
+            margin-left: 10px;
+            color: var(--accent-gold);
+            font-size: 16px;
+            width: 20px;
+        }
+
+        .skills-list {
+            margin-bottom: 30px;
+        }
+
+        .skill {
+            margin-bottom: 12px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: var(--accent-gold);
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary-deep-blue);
+            margin-bottom: 5px;
+        }
+
+        .job-title {
+            font-size: 1.1rem;
+            color: var(--gray-text);
+            margin-bottom: 20px;
+        }
+
+        .about {
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .experience-item, .education-item {
+            margin-bottom: 20px;
+        }
+
+        .date {
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .company, .degree {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--primary-deep-blue);
+        }
+
+        .description {
+            color: var(--gray-text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* عناصر التحكم في المحرر */
+        .add-btn {
+            background: var(--success-green);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .remove-btn {
+            background: #e53e3e;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nested-form-group {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            border-left: 3px solid var(--accent-gold);
+            position: relative;
+        }
+
+        .nested-form-group .remove-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-deep-blue);
+            color: var(--pure-white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        .footer-section p, .footer-section a {
+            margin-bottom: 0.5rem;
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-gold);
+            color: var(--primary-deep-blue);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        /* تحسينات التجاوب */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .assistant-container {
+                flex-direction: column;
+            }
+            
+            .templates-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+            
+            .editor-container {
+                flex-direction: column;
+            }
+            
+            .cv-container {
+                flex-direction: column;
+            }
+            
+            .sidebar, .main-content {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+            }
+            
+            .logo {
+                order: 1;
+                flex: 1;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 1rem;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .header-buttons {
+                order: 2;
+            }
+            
+            .menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                color: var(--primary-deep-blue);
+                cursor: pointer;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .stat-item {
+                min-width: auto;
+                width: 100%;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .matching-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 5rem 5% 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .header-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .template-card {
+                margin: 0;
+            }
+            
+            .cta-button, .secondary-button, .linkedin-button {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .name {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* تحسينات التمرير والأنسيابية */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* تحسينات عامة */
+        .menu-toggle {
+            display: none;
+        }
+
+        .ai-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .active-page {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header id="main-header">
+        <a href="#" class="logo" id="logo-link">
+            <div class="logo-icon"><i class="fas fa-crown"></i></div>
+            <span class="logo-text">مِهنة<span class="logo-accent">.</span></span>
+        </a>
+        
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <nav id="mainNav">
+            <ul>
+                <li><a href="#" class="nav-link" data-page="home">الرئيسية</a></li>
+                <li><a href="#" class="nav-link" data-page="ai-assistant">المساعد الذكي</a></li>
+                <li><a href="#" class="nav-link" data-page="templates">القوالب</a></li>
+                <li><a href="#" class="nav-link" data-page="job-matching">مطابقة الوظائف</a></li>
+                <li><a href="#" class="nav-link" data-page="testimonials">التوصيات</a></li>
+            </ul>
+        </nav>
+        <div class="header-buttons">
+            <a href="#" class="cta-button" id="start-button">ابدأ رحلتك المهنية</a>
+            <span class="language-switcher">
+                <i class="fas fa-globe"></i> EN
+            </span>
+        </div>
+    </header>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="home" class="page active-page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="ai-tag">
+                    <i class="fas fa-robot"></i> مدعوم بالذكاء الاصطناعي
+                </div>
+                <h1>طوّر مسارك المهني بذكاء مع منصة مِهنة</h1>
+                <p>منصة متكاملة تجمع بين إنشاء سيرة ذاتية احترافية، مساعد ذكي لتطوير مسارك الوظيفي، ومطابقة ذكية مع أفضل الفرص على لينكدإن</p>
+                
+                <div class="hero-buttons">
+                    <a href="#" class="cta-button" id="create-cv-button">أنشئ سيرتك الذاتية الآن</a>
+                    <a href="#" class="secondary-button nav-link" data-page="ai-assistant">تحدث مع المساعد الذكي</a>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">+9,300</div>
+                        <div class="stat-label">سيرة ذاتية تم إنشاؤها</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">92%</div>
+                        <div class="stat-label">نسبة النجاح في المقابلات</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">+4,700</div>
+                        <div class="stat-label">وظيفة متطابقة</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Assistant Section -->
+        <section class="ai-assistant" id="ai-assistant-section">
+            <h2 class="section-title">مساعدك الذكي لتطوير مسارك المهني</h2>
+            <p class="section-subtitle">احصل على إرشادات شخصية لتحسين مهاراتك، تطوير مسارك الوظيفي، والاستعداد للمقابلات</p>
+            
+            <div class="assistant-container">
+                <div class="assistant-content">
+                    <h3>كيف يمكنني مساعدتك اليوم؟</h3>
+                    <p>أنا مساعدك الذكي المتخصص في التطوير المهني. يمكنني مساعدتك في:</p>
+                    <ul class="template-features">
+                        <li><i class="fas fa-check-circle"></i> تحديد المسار الوظيفي المناسب لمهاراتك</li>
+                        <li><i class="fas fa-check-circle"></i> اقتراح مهارات جديدة لتطويرها</li>
+                        <li><i class="fas fa-check-circle"></i> نصائح للاستعداد للمقابلات الوظيفية</li>
+                        <li><i class="fas fa-check-circle"></i> تحسين سيرتك الذاتية وخطابات التقديم</li>
+                        <li><i class="fas fa-check-circle"></i> الإجابة على استفساراتك المهنية</li>
+                    </ul>
+                    <p>جربني الآن! اكتب استفسارك في صندوق المحادثة وأنا سأقدم لك الإجابة المناسبة.</p>
+                </div>
+                
+                <div class="assistant-demo">
+                    <div class="chat-container" id="chatContainer">
+                        <div class="message ai-message">
+                            مرحباً! أنا مساعدك الذكي في منصة مِهنة. كيف يمكنني مساعدتك في تطوير مسارك المهني اليوم؟
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" id="userInput" placeholder="اكتب استفسارك هنا...">
+                        <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates Section -->
+        <section class="templates-section" id="templates-section">
+            <h2 class="section-title">صمم سيرتك الذاتية بلمسة احترافية</h2>
+            <p class="section-subtitle">اختر من بين قوالبنا المصممة بعناية لتبرز مهاراتك وتجاربك بأفضل صورة</p>
+            
+            <div class="templates-grid">
+                <div class="template-card">
+                    <div class="template-badge">مجاني</div>
+                    <div class="template-img">النموذج الكلاسيكي</div>
+                    <div class="template-info">
+                        <h3>الكلاسيكي المتميز</h3>
+                        <p>تصميم أنيق ومناسب لكل المجالات مع تركيز على الوضوح والمهنية</p>
+                        
+                        <ul class="template-features">
+                            <li><i class="fas fa-check-circle"></i> مناسب لكل الوظائف</li>
+                            <li><i class="fas fa-check-circle"></i> تصميم متجاوب</li>
+                            <li><i class="fas fa-check-circle"></i> تحميل بصيغة PDF</li>
+                            <li><i class="fas fa-check-circle"></i> دعم اللغتين العربية والإنجليزية</li>
+                        </ul>
+                        
+                        <a href="#" class="cta-button use-template-btn" data-template="classic">استخدم هذا القالب</a>
+                    </div>
+                </div>
+                
+                <div class="template-card">
+                    <div class="template-badge">مجاني</div>
+                    <div class="template-img">النموذج الإبداعي</div>
+                    <div class="template-info">
+                        <h3>الإبداعي الحديث</h3>
+                        <p>للمبدعين الذين يريدون إبراز إبداعهم مع الحفاظ على الاحترافية</p>
+                        
+                        <ul class="template-features">
+                            <li><i class="fas fa-check-circle"></i> مناسب للمصممين والمبدعين</li>
+                            <li><i class="fas fa-check-circle"></i> ألوان وتصميم عصري</li>
+                            <li><i class="fas fa-check-circle"></i> أقسام مخصصة للإبداعات</li>
+                        </ul>
+                        
+                        <a href="#" class="cta-button use-template-btn" data-template="creative">استخدم هذا القالب</a>
+                    </div>
+                </div>
+                
+                <div class="template-card">
+                    <div class="template-badge">مميز</div>
+                    <div class="template-img">النموذج التنفيذي</div>
+                    <div class="template-info">
+                        <h3>التنفيذي الفاخر</h3>
+                        <p>للقادة ومديرين المستوى العالي الذين يريدون إبراز خبراتهم القيادية</p>
+                        
+                        <ul class="template-features">
+                            <li><i class="fas fa-check-circle"></i> قسم للإنجازات القيادية</li>
+                            <li><i class="fas fa-check-circle"></i> تحليل للمهارات القيادية</li>
+                            <li><i class="fas fa-check-circle"></i> مطابقة مع وظائف قيادية</li>
+                        </ul>
+                        
+                        <a href="#" class="cta-button use-template-btn" data-template="executive">الترقية الآن</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Job Matching Section -->
+        <section class="job-matching" id="job-matching-section">
+            <h2 class="section-title" style="color: white;">مطابقة ذكية مع وظائف لينكدإن</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">لا تتوقف عند إنشاء السيرة الذاتية، بل ابدأ رحلتك نحو الوظيفة المناسبة</p>
+            
+            <div class="matching-steps">
+                <div class="matching-step fade-in">
+                    <div class="step-number">1</div>
+                    <h3>أنشئ سيرتك الذاتية</h3>
+                    <p>اختر القالب المناسب واملأ بياناتك بمهاراتك وخبراتك</p>
+                </div>
+                
+                <div class="matching-step fade-in">
+                    <div class="step-number">2</div>
+                    <h3>تحليل المهارات</h3>
+                    <p>يقوم نظامنا بتحليل مهاراتك ومقارنتها مع متطلبات الوظائف</p>
+                </div>
+                
+                <div class="matching-step fade-in">
+                    <div class="step-number">3</div>
+                    <h3>مطابقة ذكية</h3>
+                    <p>احصل على قائمة بالوظائف المناسبة لمهاراتك على لينكدإن</p>
+                </div>
+                
+                <div class="matching-step fade-in">
+                    <div class="step-number">4</div>
+                    <h3>تقدم بثقة</h3>
+                    <p>قدم على الوظائف المناسبة بسيرة ذاتية مصممة بإحترافية</p>
+                </div>
+            </div>
+            
+            <a href="https://www.linkedin.com/jobs/" class="linkedin-button" target="_blank">
+                <i class="fab fa-linkedin"></i> ابحث عن الوظائف على LinkedIn
+            </a>
+            
+            <div class="motivation-message">
+                <p>"لا تنتظر الفرصة، اصنعها! سيرتك الذاتية هي مفتاحك الأول لصناعة فرصتك"</p>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials" id="testimonials-section">
+            <h2 class="section-title">كيف غيرت مِهنة مساراتهم المهنية؟</h2>
+            <p class="section-subtitle">انضم إلى آلاف المحترفين الذين حصلوا على وظائف أحلامهم من خلال منصتنا</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">"بفضل مِهنة، تمكنت من الحصول على 5 عروض عمل في أسبوع واحد فقط. السيرة الذاتية التي أنشأتها كانت أنيقة ومحترفة للغاية."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">أ</div>
+                        <span>أحمد السعدي، مدير تسويق</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">"ميزة مطابقة الوظائف غيرت حياتي! وجدت وظيفة تناسب مهاراتي تمامًا براتب أعلى مما كنت أتوقع."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">ف</div>
+                        <span>فاطمة العلي، مطورة برمجيات</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">"منصة مِهنة لم تساعدني في إنشاء سيرة ذاتية مذهلة فحسب، ولكن أيضًا وجهتني للوظائف المناسبة حقًا لخبراتي."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">م</div>
+                        <span>محمد الكاظمي، مهندس معماري</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="motivation-message">
+                <p>"مهاراتك موجودة، دعنا نساعدك في عرضها بشكل يليق بقيمتها"</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- صفحة محرر السيرة الذاتية -->
+    <div id="editor" class="page">
+        <div class="editor-header">
+            <h1>النموذج الكلاسيكي المتميز</h1>
+            <p>قالب سيرة ذاتية أنيق ومناسب لكل المجالات مع تركيز على الوضوح والمهنية</p>
+        </div>
+
+        <div class="container">
+            <div class="editor-container">
+                <!-- الشريط الجانبي للمحرر -->
+                <div class="editor-sidebar">
+                    <div class="section">
+                        <h3 class="section-title"><i class="fas fa-user"></i> المعلومات الشخصية</h3>
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" placeholder="أدخل اسمك الكامل" value="أحمد السعدي">
+                        </div>
+                        <div class="form-group">
+                            <label for="jobTitle">المسمى الوظيفي</label>
+                            <input type="text" id="jobTitle" placeholder="أدخل المسمى الوظيفي" value="مدير تسويق رقمي محترف">
+                        </div>
+                        <div class="form-group">
+                            <label for="about">نبذة عني</label>
+                            <textarea id="about" placeholder="أكتب نبذة مختصرة عنك">مدير تسويق مبتكر مع أكثر من 8 سنوات من الخبرة في تطوير وتنفيذ استراتيجيات التسويق الرقمي. متخصص في تحسين ظهور العلامات التجارية وزيادة الوعي بها من خلال قنوات التسويق المختلفة.</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileImage">صورة الملف الشخصي (رابط URL)</label>
+                            <input type="text" id="profileImage" placeholder="أدخل رابط الصورة" value="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=80">
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title"><i class="fas fa-address-book"></i> معلومات التواصل</h3>
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="text" id="phone" placeholder="أدخل رقم الهاتف" value="+964 770 123 4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" placeholder="أدخل البريد الإلكتروني" value="example@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">الموقع</label>
+                            <input type="text" id="location" placeholder="أدخل موقعك" value="بغداد، العراق">
+                        </div>
+                        <div class="form-group">
+                            <label for="linkedin">حساب LinkedIn</label>
+                            <input type="text" id="linkedin" placeholder="أدخل رابط حسابك" value="linkedin.com/in/example">
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title"><i class="fas fa-star"></i> المهارات</h3>
+                        <div id="skills-container">
+                            <div class="form-group">
+                                <div class="nested-form-group">
+                                    <button class="remove-btn"><i class="fas fa-trash"></i></button>
+                                    <label>المهارة</label>
+                                    <input type="text" placeholder="اسم المهارة" value="التسويق الرقمي" class="skill-name-input">
+                                    <input type="range" min="0" max="100" value="90" class="skill-range-input">
+                                    <span class="skill-value">90%</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="nested-form-group">
+                                    <button class="remove-btn"><i class="fas fa-trash"></i></button>
+                                    <label>المهارة</label>
+                                    <input type="text" placeholder="اسم المهارة" value="إدارة المشاريع" class="skill-name-input">
+                                    <input type="range" min="0" max="100" value="85" class="skill-range-input">
+                                    <span class="skill-value">85%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="add-btn" id="add-skill"><i class="fas fa-plus"></i> إضافة مهارة</button>
+                    </div>
+
+                    <div class="section">
+                        <h3 class="section-title"><i class="fas fa-graduation-cap"></i> التعليم</h3>
+                        <div id="education-container">
+                            <div class="form-group">
+                                <div class="nested-form-group">
+                                    <button class="remove-btn"><i class="fas fa-trash"></i></button>
+                                    <label>الدرجة العلمية</label>
+                                    <input type="text" placeholder="الدرجة العلمية" value="بكالوريوس في إدارة الأعمال" class="education-degree-input">
+                                    <label>المؤسسة التعليمية</label>
+                                    <input type="text" placeholder="المؤسسة التعليمية" value="جامعة بغداد" class="education-institution-input">
+                                    <label>الفترة</label>
+                                    <input type="text" placeholder="الفترة الزمنية" value="2013 - 2017" class="education-date-input">
+                                    <label>التفاصيل</label>
+                                    <textarea placeholder="تفاصيل إضافية" class="education-details-input">التخصص: التسويق، المعدل: 3.8/4.0</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="add-btn" id="add-education"><i class="fas fa-plus"></i> إضافة مؤهل تعليمي</button>
+                    </div>
+
+                    <div class="actions">
+                        <button class="btn btn-primary" id="download-btn"><i class="fas fa-download"></i> تحميل السيرة الذاتية</button>
+                        <button class="btn btn-secondary" id="reset-btn"><i class="fas fa-redo"></i> إعادة تعيين</button>
+                        <a href="#" class="btn btn-secondary nav-link" data-page="home"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
+                    </div>
+                </div>
+
+                <!-- معاينة السيرة الذاتية -->
+                <div class="cv-preview">
+                    <div class="cv-container">
+                        <!-- الشريط الجانبي -->
+                        <div class="sidebar">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&q=80" alt="صورة شخصية" class="profile-img" id="preview-profileImage">
+                            
+                            <h2 class="cv-section-title">معلومات التواصل</h2>
+                            <div class="contact-info">
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span id="preview-phone">+964 770 123 4567</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span id="preview-email">example@email.com</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span id="preview-location">بغداد، العراق</span>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fab fa-linkedin"></i>
+                                    <span id="preview-linkedin">linkedin.com/in/example</span>
+                                </div>
+                            </div>
+                            
+                            <h2 class="cv-section-title">المهارات</h2>
+                            <div class="skills-list" id="preview-skills">
+                                <div class="skill">
+                                    <div class="skill-name">
+                                        <span>التسويق الرقمي</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 90%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill">
+                                    <div class="skill-name">
+                                        <span>إدارة المشاريع</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="skill-bar">
+                                        <div class="skill-level" style="width: 85%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- المحتوى الرئيسي -->
+                        <div class="main-content">
+                            <h1 class="name" id="preview-name">أحمد السعدي</h1>
+                            <p class="job-title" id="preview-jobTitle">مدير تسويق رقمي محترف</p>
+                            
+                            <h2 class="cv-section-title">نبذة عني</h2>
+                            <p class="about" id="preview-about">
+                                مدير تسويق مبتكر مع أكثر من 8 سنوات من الخبرة في تطوير وتنفيذ استراتيجيات التسويق الرقمي. 
+                                متخصص في تحسين ظهور العلامات التجارية وزيادة الوعي بها من خلال قنوات التسويق المختلفة.
+                            </p>
+                            
+                            <h2 class="cv-section-title">التعليم</h2>
+                            <div id="preview-education">
+                                <div class="education-item">
+                                    <p class="date">2013 - 2017</p>
+                                    <h3 class="degree">بكالوريوس في إدارة الأعمال</h3>
+                                    <p class="company">جامعة بغداد</p>
+                                    <p class="description">التخصص: التسويق، المعدل: 3.8/4.0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>مِهنة</h3>
+                <p>منصة رائدة في تصميم السير الذاتية الاحترافية والمطابقة الذكية مع فرص العمل المناسبة.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <a href="#" class="nav-link" data-page="home">الرئيسية</a>
+                <a href="#" class="nav-link" data-page="ai-assistant">المساعد الذكي</a>
+                <a href="#" class="nav-link" data-page="templates">القوالب</a>
+                <a href="#" class="nav-link" data-page="job-matching">مطابقة الوظائف</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>الدعم</h3>
+                <a href="#">الأسئلة الشائعة</a>
+                <a href="#">سياسة الخصوصية</a>
+                <a href="#">شروط الاستخدام</a>
+                <a href="#">اتصل بنا</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>اتصل بنا</h3>
+                <p>البريد الإلكتروني: info@mihna.com</p>
+                <p>الهاتف: +9647701234567</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2023 مِهنة. جميع الحقوق محفوظة. | صمم بحب لمساعدة المحترفين العرب</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // إدارة التنقل بين الصفحات
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const logoLink = document.getElementById('logo-link');
+            const startButton = document.getElementById('start-button');
+            const createCvButton = document.getElementById('create-cv-button');
+            const useTemplateButtons = document.querySelectorAll('.use-template-btn');
+            
+            function showPage(pageId) {
+                pages.forEach(page => {
+                    page.classList.remove('active-page');
+                });
+                document.getElementById(pageId).classList.add('active-page');
+                window.scrollTo(0, 0);
+            }
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            logoLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('home');
+            });
+            
+            startButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('templates');
+            });
+            
+            createCvButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                showPage('templates');
+            });
+            
+            useTemplateButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showPage('editor');
+                });
+            });
+            
+            // عناصر DOM للمحرر
+            const nameInput = document.getElementById('name');
+            const jobTitleInput = document.getElementById('jobTitle');
+            const aboutInput = document.getElementById('about');
+            const profileImageInput = document.getElementById('profileImage');
+            const phoneInput = document.getElementById('phone');
+            const emailInput = document.getElementById('email');
+            const locationInput = document.getElementById('location');
+            const linkedinInput = document.getElementById('linkedin');
+            
+            // عناصر DOM للمعاينة
+            const previewName = document.getElementById('preview-name');
+            const previewJobTitle = document.getElementById('preview-jobTitle');
+            const previewAbout = document.getElementById('preview-about');
+            const previewProfileImage = document.getElementById('preview-profileImage');
+            const previewPhone = document.getElementById('preview-phone');
+            const previewEmail = document.getElementById('preview-email');
+            const previewLocation = document.getElementById('preview-location');
+            const previewLinkedin = document.getElementById('preview-linkedin');
+            const previewSkills = document.getElementById('preview-skills');
+            const previewEducation = document.getElementById('preview-education');
+            
+            // استمع لتغيرات المدخلات وقم بتحديث المعاينة
+            nameInput.addEventListener('input', () => previewName.textContent = nameInput.value);
+            jobTitleInput.addEventListener('input', () => previewJobTitle.textContent = jobTitleInput.value);
+            aboutInput.addEventListener('input', () => previewAbout.textContent = aboutInput.value);
+            profileImageInput.addEventListener('input', () => previewProfileImage.src = profileImageInput.value);
+            phoneInput.addEventListener('input', () => previewPhone.textContent = phoneInput.value);
+            emailInput.addEventListener('input', () => previewEmail.textContent = emailInput.value);
+            locationInput.addEventListener('input', () => previewLocation.textContent = locationInput.value);
+            linkedinInput.addEventListener('input', () => previewLinkedin.textContent = linkedinInput.value);
+            
+            // إدارة المهارات
+            const skillsContainer = document.getElementById('skills-container');
+            const addSkillBtn = document.getElementById('add-skill');
+            
+            // تحديث معاينة المهارات
+            function updateSkillsPreview() {
+                previewSkills.innerHTML = '';
+                const skillInputs = document.querySelectorAll('#skills-container .nested-form-group');
+                
+                skillInputs.forEach((skillGroup, index) => {
+                    const nameInput = skillGroup.querySelector('.skill-name-input');
+                    const rangeInput = skillGroup.querySelector('.skill-range-input');
+                    const valueSpan = skillGroup.querySelector('.skill-value');
+                    
+                    const skillElement = document.createElement('div');
+                    skillElement.className = 'skill';
+                    skillElement.innerHTML = `
+                        <div class="skill-name">
+                            <span>${nameInput.value}</span>
+                            <span>${rangeInput.value}%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: ${rangeInput.value}%;"></div>
+                        </div>
+                    `;
+                    
+                    previewSkills.appendChild(skillElement);
+                    
+                    // تحديث قيمة المدخلات
+                    rangeInput.addEventListener('input', () => {
+                        valueSpan.textContent = `${rangeInput.value}%`;
+                        const skillLevel = skillElement.querySelector('.skill-level');
+                        const skillValue = skillElement.querySelector('.skill-name span:last-child');
+                        skillLevel.style.width = `${rangeInput.value}%`;
+                        skillValue.textContent = `${rangeInput.value}%`;
+                    });
+                    
+                    nameInput.addEventListener('input', () => {
+                        const skillName = skillElement.querySelector('.skill-name span:first-child');
+                        skillName.textContent = nameInput.value;
+                    });
+                });
+            }
+            
+            // إضافة مهارة جديدة
+            addSkillBtn.addEventListener('click', () => {
+                const newIndex = document.querySelectorAll('#skills-container .nested-form-group').length + 1;
+                const newSkill = document.createElement('div');
+                newSkill.className = 'form-group';
+                newSkill.innerHTML = `
+                    <div class="nested-form-group">
+                        <button class="remove-btn"><i class="fas fa-trash"></i></button>
+                        <label>المهارة</label>
+                        <input type="text" placeholder="اسم المهارة" value="مهارة جديدة" class="skill-name-input">
+                        <input type="range" min="0" max="100" value="50" class="skill-range-input">
+                        <span class="skill-value">50%</span>
+                    </div>
+                `;
+                
+                skillsContainer.appendChild(newSkill);
+                
+                // إضافة حدث للحذف
+                const removeBtn = newSkill.querySelector('.remove-btn');
+                removeBtn.addEventListener('click', () => {
+                    newSkill.remove();
+                    updateSkillsPreview();
+                });
+                
+                // إضافة أحداث للمدخلات الجديدة
+                const rangeInput = newSkill.querySelector('.skill-range-input');
+                const valueSpan = newSkill.querySelector('.skill-value');
+                const nameInput = newSkill.querySelector('.skill-name-input');
+                
+                rangeInput.addEventListener('input', () => {
+                    valueSpan.textContent = `${rangeInput.value}%`;
+                });
+                
+                nameInput.addEventListener('input', updateSkillsPreview);
+                rangeInput.addEventListener('input', updateSkillsPreview);
+                
+                updateSkillsPreview();
+            });
+            
+            // إدارة التعليم
+            const educationContainer = document.getElementById('education-container');
+            const addEducationBtn = document.getElementById('add-education');
+            
+            // تحديث معاينة التعليم
+            function updateEducationPreview() {
+                previewEducation.innerHTML = '';
+                const educationInputs = document.querySelectorAll('#education-container .nested-form-group');
+                
+                educationInputs.forEach((educationGroup, index) => {
+                    const degreeInput = educationGroup.querySelector('.education-degree-input');
+                    const institutionInput = educationGroup.querySelector('.education-institution-input');
+                    const dateInput = educationGroup.querySelector('.education-date-input');
+                    const detailsInput = educationGroup.querySelector('.education-details-input');
+                    
+                    const educationElement = document.createElement('div');
+                    educationElement.className = 'education-item';
+                    educationElement.innerHTML = `
+                        <p class="date">${dateInput.value}</p>
+                        <h3 class="degree">${degreeInput.value}</h3>
+                        <p class="company">${institutionInput.value}</p>
+                        <p class="description">${detailsInput.value}</p>
+                    `;
+                    
+                    previewEducation.appendChild(educationElement);
+                });
+            }
+            
+            // إضافة مؤهل تعليمي جديد
+            addEducationBtn.addEventListener('click', () => {
+                const newEducation = document.createElement('div');
+                newEducation.className = 'form-group';
+                newEducation.innerHTML = `
+                    <div class="nested-form-group">
+                        <button class="remove-btn"><i class="fas fa-trash"></i></button>
+                        <label>الدرجة العلمية</label>
+                        <input type="text" placeholder="الدرجة العلمية" value="درجة جديدة" class="education-degree-input">
+                        <label>المؤسسة التعليمية</label>
+                        <input type="text" placeholder="المؤسسة التعليمية" value="اسم المؤسسة" class="education-institution-input">
+                        <label>الفترة</label>
+                        <input type="text" placeholder="الفترة الزمنية" value="2020 - 2024" class="education-date-input');
+                        <label>التفاصيل</label>
+                        <textarea placeholder="تفاصيل إضافية" class="education-details-input">تفاصيل المؤهل التعليمي</textarea>
+                    </div>
+                `;
+                
+                educationContainer.appendChild(newEducation);
+                
+                // إضافة حدث للحذف
+                const removeBtn = newEducation.querySelector('.remove-btn');
+                removeBtn.addEventListener('click', () => {
+                    newEducation.remove();
+                    updateEducationPreview();
+                });
+                
+                // إضافة أحداث للمدخلات الجديدة
+                const inputs = newEducation.querySelectorAll('input, textarea');
+                inputs.forEach(input => {
+                    input.addEventListener('input', updateEducationPreview);
+                });
+                
+                updateEducationPreview();
+            });
+            
+            // تهيئة أحداث المدخلات للمهارات الموجودة
+            document.querySelectorAll('.nested-form-group').forEach(group => {
+                const removeBtn = group.querySelector('.remove-btn');
+                
+                if (removeBtn) {
+                    removeBtn.addEventListener('click', function() {
+                        this.closest('.form-group').remove();
+                        updateSkillsPreview();
+                        updateEducationPreview();
+                    });
+                }
+                
+                // أحداث للمهارات
+                const rangeInputs = group.querySelectorAll('.skill-range-input');
+                rangeInputs.forEach(rangeInput => {
+                    const valueSpan = rangeInput.nextElementSibling;
+                    rangeInput.addEventListener('input', () => {
+                        if (valueSpan && valueSpan.classList.contains('skill-value')) {
+                            valueSpan.textContent = `${rangeInput.value}%`;
+                        }
+                    });
+                });
+                
+                // أحداث للتعليم
+                const educationInputs = group.querySelectorAll('input, textarea');
+                educationInputs.forEach(input => {
+                    input.addEventListener('input', updateEducationPreview);
+                });
+            });
+            
+            // تحديث المعاينة الأولية
+            updateSkillsPreview();
+            updateEducationPreview();
+            
+            // أحداث الأزرار
+            document.getElementById('download-btn').addEventListener('click', function() {
+                alert('في النسخة الكاملة، سيتم تحويلك إلى صفحة تحميل السيرة الذاتية بصيغة PDF');
+            });
+            
+            document.getElementById('reset-btn').addEventListener('click', function() {
+                if (confirm('هل أنت متأكد من أنك تريد إعادة تعيين جميع الحقول؟')) {
+                    document.querySelectorAll('input, textarea').forEach(input => {
+                        input.value = '';
+                    });
+                    
+                    // إعادة تعيين المعاينة
+                    previewName.textContent = 'الاسم الكامل';
+                    previewJobTitle.textContent = 'المسمى الوظيفي';
+                    previewAbout.textContent = 'نبذة عني';
+                    previewProfileImage.src = 'https://via.placeholder.com/150';
+                    previewPhone.textContent = 'رقم الهاتف';
+                    previewEmail.textContent = 'البريد الإلكتروني';
+                    previewLocation.textContent = 'الموقع';
+                    previewLinkedin.textContent = 'حساب LinkedIn';
+                    
+                    // إعادة تعيين المهارات والتعليم
+                    skillsContainer.innerHTML = '';
+                    educationContainer.innerHTML = '';
+                    previewSkills.innerHTML = '';
+                    previewEducation.innerHTML = '';
+                }
+            });
+            
+            // AI Chat functionality
+            const chatContainer = document.getElementById('chatContainer');
+            const userInput = document.getElementById('userInput');
+            const sendButton = document.getElementById('sendMessage');
+            
+            const aiResponses = [
+                "يمكنك تطوير مهاراتك في مجال التسويق الرقمي من خلال دورات Google Digital Garage المجانية.",
+                "لتحسين سيرتك الذاتية، ركز على إبراز الإنجازات quantifiable بدلاً من المهام اليومية.",
+                "للاستعداد للمقابلات الوظيفية، تدرب على إجابة أسئلة السلوكية باستخدام طريقة STAR.",
+                "لتعزيز وجودك على LinkedIn، شارك محتوى قيم بانتظام وانضم لمجموعات مهنية في مجالك.",
+                "للتطور مهنياً، حدد أهدافاً واضحة وقابلة للقياس، واطلب feedback بانتظام من زملائك."
+            ];
+            
+            function addMessage(message, isUser = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(isUser ? 'user-message' : 'ai-message');
+                messageDiv.textContent = message;
+                chatContainer.appendChild(messageDiv);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+            
+            sendButton.addEventListener('click', function() {
+                const message = userInput.value.trim();
+                if (message) {
+                    addMessage(message, true);
+                    userInput.value = '';
+                    
+                    // Simulate AI thinking
+                    setTimeout(() => {
+                        const randomResponse = aiResponses[Math.floor(Math.random() * aiResponses.length)];
+                        addMessage(randomResponse, false);
+                    }, 1000);
+                }
+            });
+            
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendButton.click();
+                }
+            });
+            
+            // Animation on scroll
+            function checkFade() {
+                const fadeElements = document.querySelectorAll('.fade-in');
+                
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementBottom = element.getBoundingClientRect().bottom;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementTop < windowHeight - 100 && elementBottom > 0) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+            
+            // Set initial state for animation
+            document.querySelectorAll('.fade-in').forEach(item => {
+                item.style.opacity = 0;
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+            
+            window.addEventListener('scroll', checkFade);
+            window.addEventListener('load', checkFade);
+            
+            // Scroll header animation
+            window.addEventListener('scroll', function() {
+                const header = document.getElementById('main-header');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Menu toggle for mobile
+            document.getElementById('menuToggle').addEventListener('click', function() {
+                document.getElementById('mainNav').classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
